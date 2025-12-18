@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awareness 360 | AI-Powered Defense</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-shield-virus"></i>
+                <span>Awareness 360</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </li>
+                <li data-tab="web-scanner">
+                    <i class="fa-solid fa-globe"></i> Website Scanner
+                </li>
+                <li data-tab="threat-scanner">
+                    <i class="fa-solid fa-network-wired"></i> Threat Scanner
+                </li>
+                <li data-tab="file-scanner">
+                    <i class="fa-solid fa-file-shield"></i> File Scanner
+                </li>
+                <li data-tab="phishing">
+                    <i class="fa-solid fa-envelope-open-text"></i> Phishing AI
+                </li>
+                <li data-tab="pass-gen">
+                    <i class="fa-solid fa-key"></i> Password Gen
+                </li>
+                <li data-tab="security-guide">
+                    <i class="fa-solid fa-book-open-reader"></i> Security Guide
+                </li>
+            </ul>
+            <div class="security-tip-box">
+                <h4><i class="fa-solid fa-lightbulb"></i> Daily Tip</h4>
+                <p id="daily-tip">Loading AI Tip...</p>
+            </div>
+        </nav>
+
+        <main class="content">
+            <!-- Dashboard -->
+            <section id="dashboard" class="tab-content active">
+                <header>
+                    <h1>Security Overview</h1>
+                    <p>Real-time AI monitoring active.</p>
+                </header>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="icon-box blue"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="stat-info">
+                            <h3>System Status</h3>
+                            <p>Protected</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box purple"><i class="fa-solid fa-brain"></i></div>
+                        <div class="stat-info">
+                            <h3>AI Analysis</h3>
+                            <p id="ai-scan-count">0</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Website Scanner -->
+            <section id="web-scanner" class="tab-content">
+                <header>
+                    <h1>Website Scanner</h1>
+                    <p>Powered by Gemini AI</p>
+                </header>
+                <div class="scanner-box">
+                    <div class="input-group">
+                        <input type="url" id="url-input" placeholder="https://example.com">
+                        <button id="scan-url-btn" class="primary-btn">Scan URL</button>
+                    </div>
+                    <div id="url-result" class="result-area"></div>
+                </div>
+            </section>
+
+            <!-- Threat Scanner -->
+            <section id="threat-scanner" class="tab-content">
+                <header>
+                    <h1>Threat Scanner</h1>
+                    <p>Powered by Gemini AI</p>
+                </header>
+                <div class="scanner-box">
+                    <div class="input-group">
+                        <input type="text" id="threat-input" placeholder="IP Address or File Hash">
+                        <select id="threat-type">
+                            <option value="ip">IP Address</option>
+                            <option value="hash">File Hash</option>
+                        </select>
+                        <button id="scan-threat-btn" class="primary-btn">Analyze</button>
+                    </div>
+                    <div id="threat-result" class="result-area"></div>
+                </div>
+            </section>
+
+            <!-- File Scanner -->
+            <section id="file-scanner" class="tab-content">
+                <header>
+                    <h1>File Scanner</h1>
+                    <p>Powered by Gemini AI</p>
+                </header>
+                <div class="scanner-box">
+                    <div class="input-group">
+                        <input type="file" id="file-input">
+                        <button id="scan-file-btn" class="primary-btn">Scan File</button>
+                    </div>
+                    <div id="file-result" class="result-area"></div>
+                </div>
+            </section>
+
+            <!-- Phishing AI -->
+            <section id="phishing" class="tab-content">
+                <header>
+                    <h1>Phishing Detector AI</h1>
+                    <p>Powered by Google Gemini Pro</p>
+                </header>
+                <div class="scanner-box">
+                    <textarea id="email-input" placeholder="Paste the suspicious email content here..."
+                        rows="6"></textarea>
+                    <button id="scan-email-btn" class="primary-btn">Analyze with AI</button>
+                    <div id="email-result" class="result-area"></div>
+                </div>
+            </section>
+
+            <!-- Password Generator -->
+            <section id="pass-gen" class="tab-content">
+                <header>
+                    <h1>Password Generator</h1>
+                    <p>Create cryptographically secure passwords.</p>
+                </header>
+                <div class="scanner-box">
+                    <div class="pass-display">
+                        <input type="text" id="generated-pass" readonly>
+                        <button id="copy-pass"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                    <div class="pass-controls">
+                        <label>Length: <span id="pass-len-val">16</span></label>
+                        <input type="range" id="pass-len" min="8" max="64" value="16">
+                        <button id="gen-pass-btn" class="secondary-btn">Generate New</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security Guide -->
+            <section id="security-guide" class="tab-content">
+                <header>
+                    <h1>Security Guide</h1>
+                    <p>Learn how to stay safe online.</p>
+                </header>
+                <div class="scanner-box">
+                    <h3>Essential Tips</h3>
+                    <div class="tips-grid"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                        <div class="tip-card"
+                            style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px;">
+                            <i class="fa-solid fa-lock"
+                                style="color: #00C851; font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                            <h4>Strong Passwords</h4>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Use at least 12 chars, mixing symbols,
+                                numbers, and cases.</p>
+                        </div>
+                        <div class="tip-card"
+                            style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px;">
+                            <i class="fa-solid fa-shield-halved"
+                                style="color: #33b5e5; font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                            <h4>Enable 2FA</h4>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Two-Factor Authentication adds a second
+                                layer of defense.</p>
+                        </div>
+                        <div class="tip-card"
+                            style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px;">
+                            <i class="fa-solid fa-user-secret"
+                                style="color: #ffbb33; font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                            <h4>Spot Phishing</h4>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Don't click suspicious links. Check the
+                                sender's email.</p>
+                        </div>
+                        <div class="tip-card"
+                            style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px;">
+                            <i class="fa-solid fa-arrows-rotate"
+                                style="color: #ff4444; font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                            <h4>Keep Updated</h4>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Update your OS and browser to patch
+                                vulnerabilities.</p>
+                        </div>
+                    </div>
+
+                    <h3>Ask the Expert (AI)</h3>
+                    <div class="input-group">
+                        <input type="text" id="guide-input" placeholder="e.g., Is public WiFi safe?">
+                        <button id="guide-ask-btn" class="primary-btn">Ask</button>
+                    </div>
+                    <div id="guide-result" class="result-area"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
